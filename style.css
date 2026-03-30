@@ -1,0 +1,242 @@
+/* Reset global para garantir consistência */
+* {
+    box-sizing: border-box; /* Inclui padding e border na largura/altura total */
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove preenchimentos padrão */
+}
+
+/* Estilo do corpo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Família de fontes moderna */
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%); /* Fundo gradiente escuro */
+    color: #ffffff; /* Cor do texto branca */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    background-attachment: fixed; /* Fundo fixo durante rolagem */
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #f8f9fb 0%, #dbe5ef 50%, #f8f9fb 100%);
+    color: #1f2937;
+}
+
+body.light-mode h1 {
+    color: #111823;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+body.light-mode li.profile {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+body.light-mode figcaption {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.7), transparent);
+    color: #1f2937;
+}
+
+#theme-toggle {
+    margin: 0 auto 2rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.1rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+#theme-toggle:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.22);
+}
+
+body.light-mode #theme-toggle {
+    background: rgba(31, 41, 55, 0.1);
+    color: #1f2937;
+}
+
+body.light-mode #theme-toggle:hover {
+    background: rgba(31, 41, 55, 0.18);
+}
+
+/* Container principal da página */
+main {
+    width: min(1200px, 96vw); /* Largura máxima de 1200px ou 96% da viewport */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 4rem 2rem; /* Preenchimento interno */
+    text-align: center; /* Alinha texto ao centro */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    display: flex; /* Usa flexbox para layout */
+    flex-direction: column; /* Direção vertical */
+    justify-content: center; /* Centraliza conteúdo verticalmente */
+}
+
+/* Título principal */
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Tamanho fluido entre 2rem e 3.5rem */
+    font-weight: 700; /* Peso da fonte negrito */
+    color: #ffffff; /* Cor branca */
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); /* Sombra no texto */
+    margin-bottom: 3.5rem; /* Margem inferior */
+    letter-spacing: 0.5px; /* Espaçamento entre letras */
+}
+
+/* Container de navegação dos perfis */
+ul.container {
+    display: flex; /* Usa flexbox */
+    flex-wrap: wrap; /* Permite quebra de linha */
+    gap: 1.5rem; /* Espaçamento entre itens */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Alinha verticalmente ao centro */
+    padding: 0; /* Sem preenchimento */
+    list-style: none; /* Remove marcadores de lista */
+}
+
+/* Seção de cada perfil */
+li.profile {
+    width: 180px; /* Largura fixa */
+    position: relative; /* Posicionamento relativo para pseudo-elementos */
+    cursor: pointer; /* Cursor de ponteiro */
+    border-radius: 16px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde conteúdo que ultrapassa */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Transição suave */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); /* Sombra */
+}
+
+/* Pseudo-elemento para efeito de overlay */
+li.profile::before {
+    content: ''; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    top: 0; /* Topo */
+    left: 0; /* Esquerda */
+    right: 0; /* Direita */
+    bottom: 0; /* Fundo */
+    background: rgba(0, 0, 0, 0.2); /* Fundo semi-transparente */
+    opacity: 0; /* Opacidade inicial zero */
+    transition: opacity 0.3s ease; /* Transição de opacidade */
+    z-index: 2; /* Camada acima */
+    border-radius: 16px; /* Bordas arredondadas */
+    pointer-events: none; /* Não intercepta eventos de mouse */
+}
+
+/* Estado hover e foco dos perfis */
+li.profile:hover,
+li.profile:focus-within {
+    transform: scale(1.06); /* Aumenta ligeiramente */
+    box-shadow: 0 16px 40px rgba(229, 9, 20, 0.4); /* Sombra vermelha */
+}
+
+/* Estado hover e foco do overlay */
+li.profile:hover::before,
+li.profile:focus-within::before {
+    opacity: 1; /* Torna visível */
+    background: radial-gradient(circle, rgba(229, 9, 20, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%); /* Gradiente radial */
+}
+
+/* Link dentro do perfil */
+li.profile a {
+    display: block; /* Exibe como bloco */
+    color: inherit; /* Herda cor */
+    text-decoration: none; /* Remove sublinhado */
+    position: relative; /* Posicionamento relativo */
+    z-index: 1; /* Camada abaixo do overlay */
+}
+
+/* Elemento figure */
+figure {
+    margin: 0; /* Remove margem */
+    position: relative; /* Posicionamento relativo */
+}
+
+/* Imagem do perfil */
+li.profile img {
+    width: 100%; /* Largura total */
+    aspect-ratio: 1 / 1.3; /* Proporção 1:1.3 */
+    object-fit: cover; /* Cobre sem distorcer */
+    display: block; /* Exibe como bloco */
+    border-radius: 16px; /* Bordas arredondadas */
+}
+
+/* Legenda da imagem */
+figcaption {
+    position: absolute; /* Posicionamento absoluto */
+    bottom: 0; /* Na parte inferior */
+    left: 0; /* Esquerda */
+    right: 0; /* Direita */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.5), transparent); /* Fundo gradiente */
+    padding: 1.5rem 1rem 1rem; /* Preenchimento */
+    font-size: 1rem; /* Tamanho da fonte */
+    font-weight: 600; /* Peso semi-negrito */
+    text-align: center; /* Alinhamento central */
+    letter-spacing: 0.3px; /* Espaçamento entre letras */
+}
+
+/* Media query para tablets */
+@media (max-width: 768px) {
+    ul.container {
+        gap: 1.2rem; /* Reduz espaçamento */
+    }
+
+    li.profile {
+        width: 140px; /* Largura menor */
+    }
+
+    h1 {
+        margin-bottom: 2.5rem; /* Margem inferior menor */
+    }
+}
+
+/* Media query para celulares */
+@media (max-width: 480px) {
+    main {
+        padding: 2rem 1rem; /* Preenchimento menor */
+    }
+
+    ul.container {
+        gap: 1rem; /* Espaçamento ainda menor */
+    }
+
+    li.profile {
+        width: 100%; /* Largura total */
+        max-width: 120px; /* Máximo 120px */
+    }
+
+    h1 {
+        font-size: 1.6rem; /* Tamanho menor */
+        margin-bottom: 2rem; /* Margem inferior menor */
+    }
+}
+
+/* Media query para desktop grande */
+@media (min-width: 1201px) {
+    main {
+        width: 1200px;
+        padding: 5rem 2rem;
+    }
+
+    li.profile {
+        width: 210px;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 4vw, 4rem);
+    }
+}
+
+/* Ajuste para celulares muito estreitos */
+@media (max-width: 360px) {
+    main {
+        padding: 1.5rem 0.8rem;
+    }
+
+    li.profile {
+        max-width: 100px;
+    }
+
+    figcaption {
+        font-size: 0.9rem;
+        padding: 1rem 0.8rem 0.8rem;
+    }
+}
+
