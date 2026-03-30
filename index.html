@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <button id="theme-toggle" aria-label="Alternar tema" type="button">Modo claro</button>
+        <h1>Quem está assistindo?</h1>
+        <ul class="container">
+            <li class="profile">
+                <!-- perfil 1 -->
+                <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-1.jpg"
+                            alt="Imagem que mostra uma mulher grisalha com blusa de lã, atras dela tem uma estante com livros, representando  Perfil-1">
+                        <figcaption>Maria</figcaption>
+                    </figure>
+                </a>
+            </li>
+             <!-- perfil 2 -->
+            <li class="profile">                
+            <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-2.jpg"
+                            alt="Imagem mostra um rapaz de jaqueta e com uma bulssula pendurada no pescoço, atras dele tem um telescopioe mapas, representando o Perfil-2">
+                        <figcaption>Brian</figcaption>
+                    </figure>
+                </a>
+            </li>
+             <!-- perfil 3 -->
+            <li class="profile">
+                <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-3.jpg"
+                            alt="Imagem que mostra um homem de terno e gravata, atras dele tem uma mesa de escritório com documentos, representando o Perfil-3">
+                        <figcaption>João</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="profile">
+                <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-4.jpg"
+                            alt="Imagem que mostra uma moça de terno, atras dela tem uma mesa de escritório com mapa mundi, representando o Perfil-4">
+                        <figcaption>Evril</figcaption>
+                    </figure>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <script src="js/Index.js"></script>
+    <script>
+        // Armazenar perfil ativo no localStorage
+        document.querySelectorAll('.profile a').forEach((link) => {
+            link.addEventListener('click', function(event) {
+                const figure = this.querySelector('figure');
+                const img = figure.querySelector('img');
+                const figcaption = figure.querySelector('figcaption');
+                
+                const perfilNome = figcaption.textContent;
+                const perfilImagem = img.src;
+                
+                localStorage.setItem('perfilAtivoNome', perfilNome);
+                localStorage.setItem('perfilAtivoImagem', perfilImagem);
+            });
+        });
+    </script>
+</body>
+
+</html>
